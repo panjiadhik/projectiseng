@@ -1,0 +1,30 @@
+name: ulp_pagaden_monitoring
+description: Aplikasi Mobile Monitoring Realtime PLN III 09 ULP Pagaden 2026 (Android & Apple iOS) — Glassmorphism & Aurora Gradient.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/logo-danantara.png
+    - assets/images/logo-pln.png
+    - assets/images/app-icon.png
+    - assets/data/snapshot.json
+    - assets/data/notes.json

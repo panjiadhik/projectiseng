@@ -1,0 +1,29 @@
+{
+    "updatedAt":  "2026-12-28T02:01:42+07:00",
+    "byKinerja":  {
+                      "kwh":  {
+                                  "August":  {
+                                                 "updatedAt":  "",
+                                                 "supportUp3":  "Dukungan keandalan penyulang dan pemeliharaan jaringan TM untuk menjaga kontinuitas pasokan 25 pelanggan Industri TM (kontribusi 29,5% total kWh).",
+                                                 "lessonLearn":  "Penjualan Agustus mencapai 16,90 GWh (+2,98% MoM) dengan porsi Rumah Tangga 49,6% dan Industri 35,0%. Perlu disiplin pembaruan kolom Realisasi Growth kWh bulan Juni–Agustus.",
+                                                 "strategiTindakLanjut":  "1) Monitoring beban \u0026 keandalan penyulang pelanggan besar TM.\n2) Optimalisasi layanan pelanggan Bisnis \u0026 Industri potensial.\n3) Pembaruan rutin Realisasi Growth kWh setiap penutupan bulan."
+                                             }
+                              },
+                      "va":  {
+                                 "August":  {
+                                                "updatedAt":  "2026-12-28T02:01:42+07:00",
+                                                "supportUp3":  "Dukungan ketersediaan material distribusi, trafo, dan kubikel untuk percepatan realisasi Tambah Daya serta penyambungan daya besar (\u003e6.600 VA \u0026 \u003e197 kVA).",
+                                                "lessonLearn":  "Realisasi Growth Daya September mencapai 4,51 MVA vs target 2,79 MVA (161,6%) dengan total daya tersambung Agustus 107,42 MVA (+0,55% MoM).",
+                                                "strategiTindakLanjut":  "1) Percepatan eksekusi daftar tunggu daya 6.600 VA–197 kVA dan \u003e197 kVA.\n2) Penawaran proaktif program Tambah Daya bagi pelanggan Bisnis \u0026 Industri eksisting."
+                                            }
+                             },
+                      "pelanggan":  {
+                                        "August":  {
+                                                       "updatedAt":  "",
+                                                       "supportUp3":  "Dukungan ketersediaan kWh meter, MCB, dan material SR guna mempercepat penyambungan pelanggan baru 1 Phasa.",
+                                                       "lessonLearn":  "Total pelanggan aktif mencapai 81.857 (+189 plg MoM) dengan capaian Growth Pelanggan September 105,1% (1.666 vs target 1.585 plg).",
+                                                       "strategiTindakLanjut":  "1) Akselerasi penyelesaian daftar tunggu 1 Phasa.\n2) Monitoring harian SLA penyambungan pasang baru di seluruh wilayah ULP Pagaden."
+                                                   }
+                                    }
+                  }
+}
