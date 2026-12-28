@@ -1,0 +1,71 @@
+name: Build Android APK & Apple iOS App
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK (Release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Scaffold Android platform files & preserve manifest
+        run: |
+          cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+          flutter create --org id.pln --project-name ulp_pagaden_monitoring --platforms=android .
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      - name: Install dependencies & build APK
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ULP-Pagaden-2026-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  build-ios:
+    name: Build Apple iOS App (No-Codesign)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Scaffold iOS platform files & preserve Info.plist
+        run: |
+          cp ios/Runner/Info.plist /tmp/Info.plist
+          flutter create --org id.pln --project-name ulp_pagaden_monitoring --platforms=ios .
+          cp /tmp/Info.plist ios/Runner/Info.plist
+
+      - name: Install dependencies & build iOS Runner.app
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign
+          mkdir -p build/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa && zip -r ULP-Pagaden-2026-iOS-Unsigned.ipa Payload
+
+      - name: Upload Apple iOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ULP-Pagaden-2026-Apple-iOS
+          path: build/ipa/ULP-Pagaden-2026-iOS-Unsigned.ipa
